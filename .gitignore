@@ -3,4 +3,10 @@ tests/
 screenshots/
 docs/
 .env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
 *.log
