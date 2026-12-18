@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>로뎅형의 1억 달성 계산기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <header class="top">
+    <img class="profile" src="img/rodeng-profile.png" alt="로뎅형" width="72" height="72">
+    <h1>로뎅형의<br>1억 달성 계산기</h1>
+    <p class="sub">나는 몇 살에 1억을 모을 수 있을까?</p>
+  </header>
+
+  <section id="inputs" class="inputs" aria-label="입력">
+    <div class="field">
+      <label for="age">현재 만 나이</label>
+      <div class="box"><input id="age" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 27"><span class="unit">세</span></div>
+      <p class="err" id="err-age" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="saved">지금 모은 돈</label>
+      <div class="box"><input id="saved" type="text" inputmode="numeric" autocomplete="off" value="0"><span class="unit">만 원</span></div>
+      <p class="hint amount" id="amount-saved">0원</p>
+      <p class="err" id="err-saved" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="monthly">매달 저축</label>
+      <div class="box"><input id="monthly" type="text" inputmode="numeric" autocomplete="off" value="30"><span class="unit">만 원</span></div>
+      <p class="hint amount" id="amount-monthly">30만 원</p>
+      <p class="err" id="err-monthly" hidden></p>
+    </div>
+
+    <div class="field">
+      <span class="label" id="target-label">목표 금액</span>
+      <div class="rates" role="group" aria-labelledby="target-label">
+        <button type="button" class="pick tgt" data-target="1" aria-pressed="true">1억</button>
+        <button type="button" class="pick tgt" data-target="2" aria-pressed="false">2억</button>
+        <button type="button" class="pick tgt" data-target="3" aria-pressed="false">3억</button>
+        <button type="button" class="pick tgt" data-target="5" aria-pressed="false">5억</button>
+        <button type="button" class="pick tgt wide" data-target="custom" aria-pressed="false">직접 입력</button>
+      </div>
+      <div class="box" id="target-box" hidden><input id="custom-target" type="text" inputmode="decimal" autocomplete="off" placeholder="0.5~100, 예: 1.5" aria-label="목표 금액 직접 입력 (억 원)"><span class="unit">억 원</span></div>
+      <p class="err" id="err-target" hidden></p>
+    </div>
+
+    <div class="field">
+      <span class="label" id="rate-label">연 수익률</span>
+      <div class="rates" role="group" aria-labelledby="rate-label">
+        <button type="button" class="pick rate" data-rate="0" aria-pressed="false">0%</button>
+        <button type="button" class="pick rate" data-rate="3" aria-pressed="false">3%</button>
+        <button type="button" class="pick rate" data-rate="4" aria-pressed="true">4%</button>
+        <button type="button" class="pick rate" data-rate="5" aria-pressed="false">5%</button>
+        <button type="button" class="pick rate wide" data-rate="custom" aria-pressed="false">직접 입력</button>
+      </div>
+      <div class="box" id="custom-box" hidden><input id="custom-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="0~15, 예: 4.5" aria-label="연 수익률 직접 입력"><span class="unit">%</span></div>
+      <p class="err" id="err-rate" hidden></p>
+    </div>
+
+    <button type="button" id="go" class="main-btn">내 미래 확인하기</button>
+  </section>
+
+  <section id="result" class="result" aria-live="polite" hidden>
+    <p class="big" id="r-big"></p>
+    <p class="after" id="r-after"></p>
+
+    <div class="compare" id="r-compare" hidden>
+      <p>이자 없이 모으면: <span id="r-plain"></span></p>
+      <p class="faster" id="r-faster" hidden></p>
+    </div>
+
+    <dl class="money" id="r-money" hidden>
+      <div><dt>넣은 돈</dt><dd id="r-principal"></dd></div>
+      <div><dt>불어난 돈 (이자)</dt><dd id="r-interest"></dd></div>
+      <div><dt>그때 예상 금액</dt><dd id="r-final"></dd></div>
+    </dl>
+
+    <div class="talk">
+      <img class="face" id="face-proud" src="img/rodeng-proud.png" alt="로뎅형 (뿌듯)" width="120" height="119" loading="lazy" hidden>
+      <img class="face" id="face-resolve" src="img/rodeng-resolve.png" alt="로뎅형 (결심)" width="120" height="119" loading="lazy" hidden>
+      <img class="face" id="face-surprise" src="img/rodeng-surprise.png" alt="로뎅형 (놀람)" width="120" height="119" loading="lazy" hidden>
+      <p class="bubble" id="r-line"></p>
+    </div>
+
+    <p class="note" id="r-note"></p>
+
+    <div class="btns">
+      <button type="button" id="again" class="sub-btn">다시 계산하기</button>
+      <a class="sub-btn insta" href="https://www.instagram.com/rodeng_bro/" target="_blank" rel="noopener noreferrer">로뎅형 인스타 보러 가기</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <img src="img/symbol_navy.png" alt="" width="40" height="26">
+    <span>BEOM BRAIN</span>
+  </footer>
+
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

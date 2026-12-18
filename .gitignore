@@ -1,0 +1,6 @@
+# 테스트·확인용 파일은 공개 저장소에 올리지 않는다
+tests/
+screenshots/
+docs/
+.env
+*.log
