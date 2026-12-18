@@ -122,10 +122,15 @@
       }
     }
 
-    // 넣은 돈 / 불어난 돈 / 그때 예상 금액
+    // 지금 모은 돈(0이면 숨김) / 앞으로 넣을 돈(매달 × 개월) / 불어난 돈 / 그때 예상 금액
     $('r-money').hidden = main.status !== 'ok';
     if (main.status === 'ok') {
-      setText('r-principal', C.wonText(main.principal));
+      var savedWon = v.savedMan * C.MAN;
+      var monthlyWon = v.monthlyMan * C.MAN;
+      $('r-saved-row').hidden = savedWon === 0;
+      setText('r-saved', C.wonText(savedWon));
+      setText('r-future', C.wonText(monthlyWon * main.months));
+      setText('r-future-calc', monthlyWon > 0 ? '매달 ' + C.wonText(monthlyWon) + ' × ' + main.months + '개월' : '');
       setText('r-interest', C.wonText(main.interest));
       setText('r-final', C.wonText(main.finalAmount));
     }

@@ -121,6 +121,7 @@ h1 { margin: 10px 0 6px; font-size: 26px; line-height: 1.3; color: var(--navy); 
 }
 .money dt { color: var(--gray); }
 .money dd { margin: 0; font-weight: 700; text-align: right; }
+.money dd .calc { display: block; font-size: 0.8em; font-weight: 400; color: var(--gray); }
 
 .talk { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .face { width: 120px; height: auto; }
