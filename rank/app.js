@@ -99,6 +99,7 @@
     $('r-net').textContent = r.netText;
     drawBuilding(r.floor);
     $('r-lift').textContent = r.lift;
+    $('r-base-note').hidden = r.floor !== 0;
     $('r-rank').textContent = r.rank.value;
     $('r-rank-note').textContent = r.rank.note;
     $('r-rank-note').hidden = !r.rank.note;

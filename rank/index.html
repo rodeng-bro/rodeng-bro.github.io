@@ -14,7 +14,7 @@
   <header class="top">
     <img class="profile" src="img/rodeng-profile.png" alt="로뎅형" width="72" height="72">
     <h1>우리 집 순자산은<br>대한민국 상위 몇 %?</h1>
-    <p class="sub">총자산과 총부채, 두 칸이면 끝</p>
+    <p class="sub">우리 집 층수와 전국 순위를 확인해 보세요</p>
   </header>
 
   <section class="inputs" aria-label="입력">
@@ -49,7 +49,8 @@
       <p class="hint">가구주(집 대표) 나이 기준이에요.</p>
     </div>
 
-    <button type="button" id="go" class="main-btn">우리 집 순위 확인하기</button>
+    <button type="button" id="go" class="main-btn">우리 집 층수와 순위 보기</button>
+    <p class="label safe">🔒 입력한 금액은 저장하지 않아요</p>
   </section>
 
   <section id="result" class="result" aria-live="polite" hidden>
@@ -62,6 +63,7 @@
       <div class="building" id="building" role="img"></div>
       <p class="lift" id="r-lift"></p>
       <p class="label basis-note">층은 공식 통계의 10% 구간 기준이에요</p>
+      <p class="label basis-note" id="r-base-note" hidden>지하 = 순자산이 마이너스인 가구 (약 3%)</p>
     </div>
 
     <div class="talk">
@@ -115,7 +117,7 @@
     </div>
   </section>
 
-  <p class="privacy">🔒 입력한 자산 정보는 저장하지 않아요. 모든 계산은 내 기기에서만. 로뎅형도 여러분 재산 모릅니다ㅋ</p>
+  <p class="privacy">🔒 입력한 자산 정보는 저장하지 않아요. 모든 계산은 내 기기에서만.</p>
 
   <div class="btns">
     <a class="sub-btn line" href="../1eok/">내 첫 1억은 몇 살에? 계산하러 가기</a>
