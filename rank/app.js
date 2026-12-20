@@ -47,6 +47,31 @@
       addRow($('ages'), [age[1], C.manText(age[2])]);
     });
     addRow($('ages'), ['전체', C.manText(C.MEDIAN)]);
+    C.DECILES.forEach(function (d) {
+      addRow($('deciles'), [C.manText(d[0]) + ' 이상', '상위 ' + d[1] / 10 + '%']);
+    });
+  }
+
+  function addText(parent, className, text) {
+    var el = document.createElement('span');
+    el.className = className;
+    el.textContent = text;
+    parent.appendChild(el);
+  }
+
+  // 건물 그림: 10층부터 1층, 맨 아래 지하. 우리 층만 칠하고 표시
+  function drawBuilding(floor) {
+    var box = $('building');
+    box.textContent = '';
+    for (var f = 10; f >= 0; f--) {
+      var row = document.createElement('div');
+      row.className = 'fl' + (f === floor ? ' mine' : '') + (f === 0 ? ' base' : '');
+      addText(row, 'no', f === 0 ? 'B1' : f + '층');
+      addText(row, 'room', f === 10 ? '펜트하우스' : (f === 0 ? '지하' : ''));
+      addText(row, 'me', f === floor ? '← 우리 집' : '');
+      box.appendChild(row);
+    }
+    box.setAttribute('aria-label', floor === 0 ? '10층 아파트의 지하' : '10층 중 ' + floor + '층');
   }
 
   function addRow(rows, cells) {
@@ -69,13 +94,24 @@
     }
     parsed.values.age = $('age').value;
     var r = C.calculate(parsed.values);
-    $('r-age').textContent = r.ageText;
-    $('r-age').hidden = !r.ageText;
+    $('r-floor-pre').hidden = r.floor === 0 || r.floor === 10;
+    $('r-floor').textContent = r.floorName;
     $('r-net').textContent = r.netText;
-    $('r-rank').textContent = r.rankText;
+    drawBuilding(r.floor);
+    $('r-lift').textContent = r.lift;
+    $('r-rank').textContent = r.rank.value;
+    $('r-rank-note').textContent = r.rank.note;
+    $('r-rank-note').hidden = !r.rank.note;
     // 긴 안내 문장은 작은 글씨로
-    $('r-rank').classList.toggle('msg', r.net < 0 || r.net >= 100000);
-    $('r-median').textContent = r.medianText;
+    $('r-rank').classList.toggle('msg', r.net < 0);
+    $('r-median').textContent = r.median.value;
+    $('r-median-detail').textContent = r.median.detail;
+    $('r-age-card').hidden = !r.age;
+    if (r.age) {
+      $('r-age-label').textContent = r.age.label;
+      $('r-age').textContent = r.age.value;
+      $('r-age-detail').textContent = r.age.detail;
+    }
     ['profile', 'proud', 'surprise'].forEach(function (face) {
       $('face-' + face).hidden = face !== r.line.face;
     });

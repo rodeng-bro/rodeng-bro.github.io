@@ -53,20 +53,38 @@
   </section>
 
   <section id="result" class="result" aria-live="polite" hidden>
-    <p class="after">우리 집 순자산 <strong id="r-net"></strong></p>
-    <p class="lead">대한민국 가구</p>
-    <p class="big" id="r-rank"></p>
-
-    <div class="compare">
-      <p id="r-median"></p>
-      <p id="r-age" hidden></p>
+    <div class="floor-card">
+      <div class="floor-head">
+        <p class="label">우리 집은</p>
+        <p class="floor-title"><span id="r-floor-pre">10층 아파트의 </span><strong id="r-floor"></strong></p>
+        <p class="net">순자산 <strong id="r-net"></strong></p>
+      </div>
+      <div class="building" id="building" role="img"></div>
+      <p class="lift" id="r-lift"></p>
+      <p class="label basis-note">층은 공식 통계의 10% 구간 기준이에요</p>
     </div>
 
     <div class="talk">
-      <img class="face" id="face-profile" src="img/rodeng-profile.png" alt="로뎅형" width="120" height="120" hidden>
-      <img class="face" id="face-proud" src="img/rodeng-proud.png" alt="로뎅형 (뿌듯)" width="120" height="119" hidden>
-      <img class="face" id="face-surprise" src="img/rodeng-surprise.png" alt="로뎅형 (놀람)" width="120" height="119" hidden>
+      <img class="face" id="face-profile" src="img/rodeng-profile.png" alt="로뎅형" width="72" height="72" hidden>
+      <img class="face" id="face-proud" src="img/rodeng-proud.png" alt="로뎅형 (뿌듯)" width="72" height="71" hidden>
+      <img class="face" id="face-surprise" src="img/rodeng-surprise.png" alt="로뎅형 (놀람)" width="72" height="71" hidden>
       <p class="bubble" id="r-line"></p>
+    </div>
+
+    <div class="stat">
+      <p class="label">전국 순위</p>
+      <p class="value" id="r-rank"></p>
+      <p class="label" id="r-rank-note" hidden></p>
+    </div>
+    <div class="stat">
+      <p class="label">딱 중간 가구와 비교</p>
+      <p class="value" id="r-median"></p>
+      <p class="label" id="r-median-detail"></p>
+    </div>
+    <div class="stat" id="r-age-card" hidden>
+      <p class="label" id="r-age-label"></p>
+      <p class="value" id="r-age"></p>
+      <p class="label" id="r-age-detail"></p>
     </div>
 
     <details class="basis">
@@ -76,7 +94,12 @@
         <tbody id="bins"></tbody>
       </table>
       <p>중앙값 2억 4,260만 원 · 2026년 3월 말, 전체 가구</p>
-      <p>상위 %는 그 구간 경계 이상 가구 비율을 위에서부터 더해 반올림한 값이에요.</p>
+      <table>
+        <thead><tr><th>순자산 분위 경계값</th><th>전국 순위</th></tr></thead>
+        <tbody id="deciles"></tbody>
+      </table>
+      <p>출처: 국가데이터처·금융감독원·한국은행 「2026년 가계금융복지조사 결과」 통계표 12 순자산 분위 경계값</p>
+      <p>상위 %는 구간표의 경계(위에서부터 더한 비율)와 분위 경계값을 금액순으로 합쳐, 반올림한 범위로 보여 줘요.</p>
       <p>구간 비율을 더한 값이라 반올림 때문에 발표 자료와 0.1%p 차이가 날 수 있어요</p>
       <p>출처: 국가데이터처·금융감독원·한국은행 「2026년 가계금융복지조사 결과」(2026.12.03) &lt;표 1-2&gt; 순자산 보유액 구간별 가구 분포</p>
       <table>

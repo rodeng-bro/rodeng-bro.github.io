@@ -9,7 +9,6 @@
   var EOK = 10000;               // 1억 = 10,000만 원
   var MONEY_MAX = 100000000;     // 입력 상한 1조 원
   var MEDIAN = 24260;            // 중앙값 2억 4,260만 원
-  var AVERAGE = 49799;           // 평균 4억 9,799만 원 (로뎅형 한마디에만 씀)
   var INPUT_MAX = 20;            // 입력 글자 수 상한
 
   // 국가데이터처·금융감독원·한국은행 「2026년 가계금융복지조사 결과」 <표 1-2>
@@ -39,13 +38,41 @@
     ['60', '60세 이상', 25570]
   ];
 
-  // 경계값 이상 가구 비율 (위에서부터 더한 값). 맨 아래 구간은 경계가 없어 뺀다.
+  // 같은 조사 통계표 12: 순자산 분위 경계값 [만 원, 그 금액 이상 = 상위(0.1% 단위 정수)] — P90 부터
+  var DECILES = [
+    [119500, 100], [71600, 200], [47900, 300], [33868, 400], [24256, 500],
+    [16595, 600], [10598, 700], [5333, 800], [1280, 900]
+  ];
+
+  // 1층(0원부터) ~ 10층(P90 이상). 0원 미만은 지하(0). [한마디, 그림]
+  var FLOORS = [
+    ['지하에서 빚이랑 숨바꼭질 중ㅋ 일단 1층부터!', 'profile'],
+    ['1층 로비 입주 완료^^ 엘리베이터는 이제부터', 'profile'],
+    ['계단으로 올라가는 중… 다리 아픔ㅎㅎ', 'profile'],
+    ['1억 근처! 창밖이 조금 보이기 시작', 'surprise'],
+    ['중간층까지 한 층 남았다', 'surprise'],
+    ['딱 중간 바로 아래. 반상회 단골', 'surprise'],
+    ['중간 넘었다! 이제 위쪽 절반 주민', 'proud'],
+    ['로열층 입성ㅎㅎ', 'proud'],
+    ['위로 30% 안. 전망이 좋네요', 'proud'],
+    ['펜트하우스 바로 아래… 위층 발소리 들림ㅋ', 'proud'],
+    ['펜트하우스… 관리비 얼마예요?', 'surprise']
+  ];
+
+  // 구간표 경계값 이상 가구 비율 (위에서부터 더한 값). 맨 아래 구간은 경계가 없어 뺀다.
   function atLeast() {
     var sum = 0;
     return BINS.slice(0, -1).map(function (b) {
       sum += b[2];
       return { floor: b[1], percent: sum / 10, tenths: sum };
     });
+  }
+
+  // 구간표 경계 + 분위 경계값을 금액 큰 순서로 합친 목록 (상위 % 범위에 씀)
+  function bounds() {
+    return atLeast().concat(DECILES.map(function (d) {
+      return { floor: d[0], percent: d[1] / 10, tenths: d[1] };
+    })).sort(function (a, b) { return b.floor - a.floor; });
   }
 
   function comma(n) {
@@ -64,48 +91,65 @@
     return sign + comma(eok) + '억 ' + comma(rest) + '만 원';
   }
 
-  // 상위 몇 %: 구간 [a, b) 안이면 "b 이상 비율 ~ a 이상 비율"
-  function rankText(net) {
-    if (net < 0) return '순자산이 마이너스인 가구는 약 3% (빚이 자산보다 많아요)';
-    var list = atLeast();
+  // 상위 몇 %: 경계 [a, b) 안이면 "b 이상 비율 ~ a 이상 비율"
+  function rankParts(net) {
+    if (net < 0) return { value: '순자산이 마이너스인 가구는 약 3%', note: '빚이 자산보다 많아요' };
+    var list = bounds();
     if (net >= list[0].floor) {
-      return '상위 약 ' + Math.round(list[0].tenths / 10) + '% 안 (통계가 10억 이상은 더 나누지 않아요)';
+      return { value: '상위 ' + Math.round(list[0].tenths / 10) + '% 안', note: '공식 통계는 상위 10%까지만 나눠요' };
     }
     for (var i = 1; i < list.length; i++) {
       if (net >= list[i].floor) {
-        return '상위 약 ' + Math.round(list[i - 1].tenths / 10) + '~' + Math.round(list[i].tenths / 10) + '%';
+        return {
+          value: '상위 약 ' + Math.round(list[i - 1].tenths / 10) + '~' + Math.round(list[i].tenths / 10) + '%',
+          note: ''
+        };
       }
     }
   }
 
-  function medianText(net) {
-    var base = '한가운데 가구(중앙값) ' + manText(MEDIAN);
-    var diff = net - MEDIAN;
-    if (diff === 0) return base + '과 똑같아요';
-    return base + '보다 ' + manText(Math.abs(diff)) + (diff > 0 ? ' 많아요' : ' 적어요');
+  function diffText(diff) {
+    if (diff === 0) return '똑같아요';
+    return manText(Math.abs(diff)) + (diff > 0 ? ' 많아요' : ' 적어요');
   }
 
-  // 또래(가구주 나이대) 중앙값 비교. 안 골랐으면 ''
+  function medianParts(net) {
+    return { value: diffText(net - MEDIAN), detail: '딱 중간 가구(중앙값)는 ' + manText(MEDIAN) };
+  }
+
+  // 또래(가구주 나이대) 중앙값 비교. 안 골랐으면 null
   // 구간 분포가 없어 '상위 몇 %'는 말하지 않고, 중앙값 위·아래만 말한다
-  function ageText(net, key) {
+  function ageParts(net, key) {
     var age = AGES.filter(function (a) { return a[0] === key; })[0];
-    if (!age) return '';
-    var base = '가구주 ' + age[1] + ' 딱 중간 가구(중앙값) ' + manText(age[2]);
+    if (!age) return null;
     var diff = net - age[2];
-    if (diff === 0) return base + '과 똑같아요 → 딱 중간!';
-    return base + '보다 ' + manText(Math.abs(diff)) +
-      (diff > 0 ? ' 많아요 → 또래 위쪽 절반' : ' 적어요 → 또래 아래쪽 절반');
+    var base = '가구주 ' + age[1] + ' 중앙값 ' + manText(age[2]);
+    return {
+      label: '또래(' + age[1] + ')',
+      value: diff === 0 ? '딱 중간!' : (diff > 0 ? '위쪽 절반' : '아래쪽 절반'),
+      detail: base + (diff === 0 ? '과 ' : '보다 ') + diffText(diff)
+    };
+  }
+
+  // 0 = 지하, 1~10 = 층
+  function floorOf(net) {
+    if (net < 0) return 0;
+    return 1 + DECILES.filter(function (d) { return net >= d[0]; }).length;
+  }
+
+  function floorName(floor) {
+    if (floor === 0) return '지하';
+    return floor === 10 ? '펜트하우스(10층)' : floor + '층';
+  }
+
+  function liftText(floor) {
+    if (floor === 0) return '1층까지 조금만!';
+    return floor === 10 ? '꼭대기 도착!' : '엘리베이터 ' + (10 - floor) + '층 더 올라가면 펜트하우스';
   }
 
   function rodengLine(net) {
-    if (net < 0) return { face: 'profile', text: '괜찮아요, 로뎅형도 카드값이랑 싸우는 중ㅋ' };
-    if (net < 1 * EOK) return { face: 'profile', text: '출발선 동기 반가워요^^' };
-    if (net < 2 * EOK) return { face: 'surprise', text: '중간까지 한 발 남았다' };
-    if (net < 3 * EOK) return { face: 'surprise', text: '중간 가구 근처! 평범이 제일 어렵다는데ㅎㅎ' };
-    if (net < AVERAGE) return { face: 'proud', text: '중간은 넘었다. 평균(4억 9,799만)이 다음 목표' };
-    if (net < 5 * EOK) return { face: 'proud', text: '평균 돌파! 이제 5억이 코앞ㅎㅎ' };
-    if (net < 10 * EOK) return { face: 'proud', text: '다섯 집 중 한 집 근처… 로뎅형이랑 밥 한번?ㅋ' };
-    return { face: 'surprise', text: '…형님이라고 불러도 될까요' };
+    var f = FLOORS[floorOf(net)];
+    return { face: f[1], text: f[0] };
   }
 
   function cleanText(s) {
@@ -157,12 +201,16 @@
 
   function calculate(v) {
     var net = v.assets - v.debts;
+    var floor = floorOf(net);
     return {
       net: net,
       netText: manText(net),
-      rankText: rankText(net),
-      medianText: medianText(net),
-      ageText: ageText(net, v.age),
+      floor: floor,
+      floorName: floorName(floor),
+      lift: liftText(floor),
+      rank: rankParts(net),
+      median: medianParts(net),
+      age: ageParts(net, v.age),
       line: rodengLine(net)
     };
   }
@@ -172,11 +220,16 @@
     MONEY_MAX: MONEY_MAX,
     BINS: BINS,
     AGES: AGES,
-    ageText: ageText,
+    DECILES: DECILES,
     atLeast: atLeast,
+    bounds: bounds,
     manText: manText,
-    rankText: rankText,
-    medianText: medianText,
+    rankParts: rankParts,
+    medianParts: medianParts,
+    ageParts: ageParts,
+    floorOf: floorOf,
+    floorName: floorName,
+    liftText: liftText,
     rodengLine: rodengLine,
     lengthError: lengthError,
     withCommas: withCommas,
