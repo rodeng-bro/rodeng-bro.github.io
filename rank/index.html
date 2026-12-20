@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>우리 집 순자산은 대한민국 상위 몇 %?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <header class="top">
+    <img class="profile" src="img/rodeng-profile.png" alt="로뎅형" width="72" height="72">
+    <h1>우리 집 순자산은<br>대한민국 상위 몇 %?</h1>
+    <p class="sub">총자산과 총부채, 두 칸이면 끝</p>
+  </header>
+
+  <section class="inputs" aria-label="입력">
+    <p class="guide">집·전세보증금·예금·주식 다 합친 것 / 대출·카드값 등 빚 다 합친 것</p>
+
+    <div class="field">
+      <label for="assets">가구 총자산</label>
+      <div class="box"><input id="assets" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 45,000"><span class="unit">만 원</span></div>
+      <p class="hint amount" id="amount-assets"></p>
+      <p class="err" id="err-assets" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="debts">가구 총부채</label>
+      <div class="box"><input id="debts" type="text" inputmode="numeric" autocomplete="off" placeholder="없으면 0"><span class="unit">만 원</span></div>
+      <p class="hint amount" id="amount-debts"></p>
+      <p class="err" id="err-debts" hidden></p>
+    </div>
+
+    <button type="button" id="go" class="main-btn">우리 집 순위 확인하기</button>
+  </section>
+
+  <section id="result" class="result" aria-live="polite" hidden>
+    <p class="after">우리 집 순자산 <strong id="r-net"></strong></p>
+    <p class="lead">대한민국 가구</p>
+    <p class="big" id="r-rank"></p>
+
+    <div class="compare">
+      <p id="r-median"></p>
+    </div>
+
+    <div class="talk">
+      <img class="face" id="face-profile" src="img/rodeng-profile.png" alt="로뎅형" width="120" height="120" hidden>
+      <img class="face" id="face-proud" src="img/rodeng-proud.png" alt="로뎅형 (뿌듯)" width="120" height="119" hidden>
+      <img class="face" id="face-surprise" src="img/rodeng-surprise.png" alt="로뎅형 (놀람)" width="120" height="119" hidden>
+      <p class="bubble" id="r-line"></p>
+    </div>
+
+    <details class="basis">
+      <summary>계산 근거 보기</summary>
+      <table>
+        <thead><tr><th>순자산 구간</th><th>가구 비율</th></tr></thead>
+        <tbody id="bins"></tbody>
+      </table>
+      <p>중앙값 2억 4,260만 원 · 2026년 3월 말, 전체 가구</p>
+      <p>상위 %는 그 구간 경계 이상 가구 비율을 위에서부터 더해 반올림한 값이에요.</p>
+      <p>구간 비율을 더한 값이라 반올림 때문에 발표 자료와 0.1%p 차이가 날 수 있어요</p>
+      <p>출처: 국가데이터처·금융감독원·한국은행 「2026년 가계금융복지조사 결과」(2026.12.03) &lt;표 1-2&gt; 순자산 보유액 구간별 가구 분포</p>
+    </details>
+
+    <div class="btns">
+      <button type="button" id="again" class="sub-btn">다시 계산하기</button>
+    </div>
+  </section>
+
+  <p class="privacy">🔒 입력한 자산 정보는 저장하지 않아요. 모든 계산은 내 기기에서만. 로뎅형도 여러분 재산 모릅니다ㅋ</p>
+
+  <div class="btns">
+    <a class="sub-btn line" href="../1eok/">내 첫 1억은 몇 살에? 계산하러 가기</a>
+    <a class="sub-btn insta" href="https://www.instagram.com/rodeng_bro/" target="_blank" rel="noopener noreferrer">인스타 @rodeng_bro</a>
+  </div>
+
+  <p class="note">출처: 국가데이터처·금융감독원·한국은행 「2026년 가계금융복지조사 결과」(2026.12.03) · 투자 권유가 아닙니다</p>
+
+  <footer class="foot">
+    <img src="img/symbol_navy.png" alt="" width="40" height="26">
+    <span>BEOM BRAIN</span>
+  </footer>
+
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
