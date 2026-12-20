@@ -68,7 +68,7 @@
       row.className = 'fl' + (f === floor ? ' mine' : '') + (f === 0 ? ' base' : '');
       addText(row, 'no', f === 0 ? 'B1' : f + '층');
       addText(row, 'room', f === 10 ? '펜트하우스' : (f === 0 ? '지하' : ''));
-      addText(row, 'me', f === floor ? '← 우리 집' : '');
+      addText(row, 'me', f === floor ? '← 나' : '');
       box.appendChild(row);
     }
     box.setAttribute('aria-label', floor === 0 ? '10층 아파트의 지하' : '10층 중 ' + floor + '층');
