@@ -9,6 +9,8 @@
   var EOK = 10000;               // 1억 = 10,000만 원
   var MONEY_MAX = 100000000;     // 입력 상한 1조 원
   var MEDIAN = 24260;            // 중앙값 2억 4,260만 원
+  var AVERAGE = 49799;           // 평균 4억 9,799만 원 (로뎅형 한마디에만 씀)
+  var INPUT_MAX = 20;            // 입력 글자 수 상한
 
   // 국가데이터처·금융감독원·한국은행 「2026년 가계금융복지조사 결과」 <표 1-2>
   // [이름, 구간 아래 경계(만 원), 가구 비율(0.1% 단위 정수)] — 높은 구간부터
@@ -100,7 +102,8 @@
     if (net < 1 * EOK) return { face: 'profile', text: '출발선 동기 반가워요^^' };
     if (net < 2 * EOK) return { face: 'surprise', text: '중간까지 한 발 남았다' };
     if (net < 3 * EOK) return { face: 'surprise', text: '중간 가구 근처! 평범이 제일 어렵다는데ㅎㅎ' };
-    if (net < 5 * EOK) return { face: 'proud', text: '중간은 넘었다. 평균(4억 9,799만)이 다음 목표' };
+    if (net < AVERAGE) return { face: 'proud', text: '중간은 넘었다. 평균(4억 9,799만)이 다음 목표' };
+    if (net < 5 * EOK) return { face: 'proud', text: '평균 돌파! 이제 5억이 코앞ㅎㅎ' };
     if (net < 10 * EOK) return { face: 'proud', text: '다섯 집 중 한 집 근처… 로뎅형이랑 밥 한번?ㅋ' };
     return { face: 'surprise', text: '…형님이라고 불러도 될까요' };
   }
@@ -109,7 +112,17 @@
     return String(s == null ? '' : s).replace(/[,\s]/g, '');
   }
 
+  // 너무 긴 입력은 쉼표 처리 같은 다른 작업 전에 걸러낸다 (자르지 않음: 다른 금액이 된다). 괜찮으면 ''
+  function lengthError(s) {
+    return String(s == null ? '' : s).length > INPUT_MAX
+      ? INPUT_MAX + '자를 넘었어요. 금액 하나만 다시 넣어 주세요.' : '';
+  }
+
   function parseMoney(s) {
+    var long = lengthError(s);
+    if (long) return { error: long };
+    // 앞뒤 공백만 봐준다. 안쪽 공백·탭은 금액 두 개를 붙여 넣은 것일 수 있어 합치지 않는다
+    if (/\d[,]*\s+[,]*\d/.test(String(s == null ? '' : s))) return { error: '한 칸에 금액 하나만 넣어 주세요' };
     var t = cleanText(s);
     if (t === '') return { error: '없으면 0을 적어 주세요.' };
     if (!/^\d+$/.test(t)) return { error: '0 이상의 숫자만 적어 주세요. (만 원 단위)' };
@@ -122,7 +135,7 @@
   // (지워 버리면 "-500"이 500, "1.5"가 15로 바뀐다)
   function withCommas(s) {
     var text = String(s);
-    if (!/^[\d,]*$/.test(text)) return text;
+    if (lengthError(text) || !/^[\d,]*$/.test(text)) return text;
     return comma(text.replace(/,/g, '').replace(/^0+(?=\d)/, ''));
   }
 
@@ -165,6 +178,7 @@
     rankText: rankText,
     medianText: medianText,
     rodengLine: rodengLine,
+    lengthError: lengthError,
     withCommas: withCommas,
     amountHint: amountHint,
     parseInputs: parseInputs,

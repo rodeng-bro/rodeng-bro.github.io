@@ -88,7 +88,11 @@
 
   FIELDS.forEach(function (name) {
     var input = $(name);
-    input.addEventListener('input', function () { hideResult(); formatInput(input); });
+    input.addEventListener('input', function () {
+      hideResult();
+      showError(name, C.lengthError(input.value)); // 너무 길면 바로 안내, 고치면 지움
+      formatInput(input);
+    });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); go(); }
     });
