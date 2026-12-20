@@ -34,6 +34,21 @@
       <p class="err" id="err-debts" hidden></p>
     </div>
 
+    <div class="field">
+      <label for="age">가구주 나이대 (선택)</label>
+      <div class="box">
+        <select id="age" autocomplete="off">
+          <option value="">선택 안 함</option>
+          <option value="30">30대</option>
+          <option value="40">40대</option>
+          <option value="50">50대</option>
+          <option value="60">60세 이상</option>
+          <option value="20">20대 (29세 이하)</option>
+        </select>
+      </div>
+      <p class="hint">가구주(집 대표) 나이 기준이에요.</p>
+    </div>
+
     <button type="button" id="go" class="main-btn">우리 집 순위 확인하기</button>
   </section>
 
@@ -44,6 +59,7 @@
 
     <div class="compare">
       <p id="r-median"></p>
+      <p id="r-age" hidden></p>
     </div>
 
     <div class="talk">
@@ -63,6 +79,12 @@
       <p>상위 %는 그 구간 경계 이상 가구 비율을 위에서부터 더해 반올림한 값이에요.</p>
       <p>구간 비율을 더한 값이라 반올림 때문에 발표 자료와 0.1%p 차이가 날 수 있어요</p>
       <p>출처: 국가데이터처·금융감독원·한국은행 「2026년 가계금융복지조사 결과」(2026.12.03) &lt;표 1-2&gt; 순자산 보유액 구간별 가구 분포</p>
+      <table>
+        <thead><tr><th>가구주 연령대</th><th>순자산 중앙값</th></tr></thead>
+        <tbody id="ages"></tbody>
+      </table>
+      <p>또래 비교는 연령대별 중앙값(딱 중간 가구)보다 많은지 적은지만 봐요. 연령대별 구간 분포가 없어 '또래 상위 몇 %'는 계산하지 않아요.</p>
+      <p>출처: 국가데이터처·금융감독원·한국은행 「2026년 가계금융복지조사 결과」 통계표 8 순자산의 분포(가구주 연령대별 중앙값)</p>
     </details>
 
     <div class="btns">

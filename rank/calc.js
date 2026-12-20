@@ -28,6 +28,15 @@
     ['-1억 미만', -Infinity, 1]
   ];
 
+  // 같은 조사 통계표 8: 가구주 연령대별 순자산 중앙값 [키, 이름, 만 원]
+  var AGES = [
+    ['20', '20대', 4600],
+    ['30', '30대', 15460],
+    ['40', '40대', 29686],
+    ['50', '50대', 32320],
+    ['60', '60세 이상', 25570]
+  ];
+
   // 경계값 이상 가구 비율 (위에서부터 더한 값). 맨 아래 구간은 경계가 없어 뺀다.
   function atLeast() {
     var sum = 0;
@@ -72,6 +81,18 @@
     var diff = net - MEDIAN;
     if (diff === 0) return base + '과 똑같아요';
     return base + '보다 ' + manText(Math.abs(diff)) + (diff > 0 ? ' 많아요' : ' 적어요');
+  }
+
+  // 또래(가구주 나이대) 중앙값 비교. 안 골랐으면 ''
+  // 구간 분포가 없어 '상위 몇 %'는 말하지 않고, 중앙값 위·아래만 말한다
+  function ageText(net, key) {
+    var age = AGES.filter(function (a) { return a[0] === key; })[0];
+    if (!age) return '';
+    var base = '가구주 ' + age[1] + ' 딱 중간 가구(중앙값) ' + manText(age[2]);
+    var diff = net - age[2];
+    if (diff === 0) return base + '과 똑같아요 → 딱 중간!';
+    return base + '보다 ' + manText(Math.abs(diff)) +
+      (diff > 0 ? ' 많아요 → 또래 위쪽 절반' : ' 적어요 → 또래 아래쪽 절반');
   }
 
   function rodengLine(net) {
@@ -128,6 +149,7 @@
       netText: manText(net),
       rankText: rankText(net),
       medianText: medianText(net),
+      ageText: ageText(net, v.age),
       line: rodengLine(net)
     };
   }
@@ -136,6 +158,8 @@
     MEDIAN: MEDIAN,
     MONEY_MAX: MONEY_MAX,
     BINS: BINS,
+    AGES: AGES,
+    ageText: ageText,
     atLeast: atLeast,
     manText: manText,
     rankText: rankText,

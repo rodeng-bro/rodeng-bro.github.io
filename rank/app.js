@@ -41,14 +41,22 @@
   function fillTable() {
     var rows = $('bins');
     C.BINS.slice().reverse().forEach(function (bin) {
-      var tr = document.createElement('tr');
-      [bin[0], (bin[2] / 10).toFixed(1) + '%'].forEach(function (text) {
-        var td = document.createElement('td');
-        td.textContent = text;
-        tr.appendChild(td);
-      });
-      rows.appendChild(tr);
+      addRow(rows, [bin[0], (bin[2] / 10).toFixed(1) + '%']);
     });
+    C.AGES.forEach(function (age) {
+      addRow($('ages'), [age[1], C.manText(age[2])]);
+    });
+    addRow($('ages'), ['전체', C.manText(C.MEDIAN)]);
+  }
+
+  function addRow(rows, cells) {
+    var tr = document.createElement('tr');
+    cells.forEach(function (text) {
+      var td = document.createElement('td');
+      td.textContent = text;
+      tr.appendChild(td);
+    });
+    rows.appendChild(tr);
   }
 
   function go() {
@@ -59,7 +67,10 @@
       $(parsed.errors.assets ? 'assets' : 'debts').focus();
       return;
     }
+    parsed.values.age = $('age').value;
     var r = C.calculate(parsed.values);
+    $('r-age').textContent = r.ageText;
+    $('r-age').hidden = !r.ageText;
     $('r-net').textContent = r.netText;
     $('r-rank').textContent = r.rankText;
     // 긴 안내 문장은 작은 글씨로
@@ -83,6 +94,8 @@
     });
     formatInput(input);
   });
+
+  $('age').addEventListener('change', hideResult);
 
   $('again').addEventListener('click', function () {
     hideResult();
