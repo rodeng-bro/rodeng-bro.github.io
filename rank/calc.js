@@ -142,9 +142,12 @@
     return floor === 10 ? '펜트하우스(10층)' : floor + '층';
   }
 
-  function liftText(floor) {
-    if (floor === 0) return '1층까지 조금만!';
-    return floor === 10 ? '꼭대기 도착!' : '엘리베이터 ' + (10 - floor) + '층 더 올라가면 펜트하우스';
+  // 다음 층까지 남은 금액. 경계는 층 계산과 같은 DECILES (1층 경계는 0원)
+  function liftText(net) {
+    var floor = floorOf(net);
+    if (floor === 10) return '꼭대기 도착!';
+    var next = floor === 0 ? 0 : DECILES[DECILES.length - floor][0];
+    return (floor + 1) + '층까지 ' + manText(next - net) + ' 남았어요';
   }
 
   function rodengLine(net) {
@@ -207,7 +210,7 @@
       netText: manText(net),
       floor: floor,
       floorName: floorName(floor),
-      lift: liftText(floor),
+      lift: liftText(net),
       rank: rankParts(net),
       median: medianParts(net),
       age: ageParts(net, v.age),
