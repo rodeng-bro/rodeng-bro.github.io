@@ -18,9 +18,9 @@
   // 로뎅형 한마디: 총소득이 min(만 원) 이상이면 그 줄. 문구가 비어 있으면 화면에 안 나온다.
   // 구간 경계는 참고 박스의 중소기업 11억·대기업 24억에 맞췄다
   var LINES = [
-    { min: 0, face: 'profile', text: '벌 돈은 정해졌고, 남길 돈은 내가 정한다' },
-    { min: 11 * EOK, face: 'proud', text: '생각보다 많네? …근데 다 어디 갔지?' },
-    { min: 24 * EOK, face: 'surprise', text: '난 부자다ㅋ 근데 내 돈 다 어디 감?' }
+    { min: 0, face: 'profile', text: '아직 벌지도 않았는데 뭐 살지 고민 중ㅋ' },
+    { min: 11 * EOK, face: 'proud', text: '잠깐… 이거 한 번에 받으면 안 됨?' },
+    { min: 24 * EOK, face: 'surprise', text: '이 정도면 선입금 좀 부탁드려도 될까요?_?' }
   ];
 
   function comma(n) {
