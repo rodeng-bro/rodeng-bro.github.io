@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>나는 60세까지 얼마 벌까?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <header class="top">
+    <img class="profile" src="img/rodeng-profile.png" alt="로뎅형" width="72" height="72">
+    <h1>나는 60세까지<br>얼마 벌까?</h1>
+    <p class="sub">지금 연봉이 매년 조금씩 오른다고 치고, 은퇴까지 벌 돈(세전)을 계산해요</p>
+  </header>
+
+  <section class="inputs" aria-label="입력">
+    <div class="field">
+      <label for="age">현재 나이</label>
+      <div class="box"><input id="age" type="text" inputmode="numeric" autocomplete="off" value="30" aria-describedby="err-age"><span class="unit">세</span></div>
+      <p class="err" id="err-age" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="salary">현재 세전 연봉</label>
+      <div class="box"><input id="salary" type="text" inputmode="numeric" autocomplete="off" value="5,000" aria-describedby="unit-salary amount-salary err-salary"><span class="unit" id="unit-salary">만 원</span></div>
+      <p class="hint amount" id="amount-salary"></p>
+      <p class="err" id="err-salary" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="retire">은퇴 나이</label>
+      <div class="box"><input id="retire" type="text" inputmode="numeric" autocomplete="off" value="60" aria-describedby="err-retire"><span class="unit">세</span></div>
+      <p class="err" id="err-retire" hidden></p>
+    </div>
+
+    <!-- 아이폰 숫자 자판에는 빼기(-)가 없어서 이 칸만 일반 자판 -->
+    <div class="field">
+      <label for="rate">연봉 상승률 (1년에)</label>
+      <div class="box"><input id="rate" type="text" inputmode="text" autocomplete="off" value="2.5" aria-describedby="unit-rate err-rate"><span class="unit" id="unit-rate">%</span></div>
+      <p class="err" id="err-rate" hidden></p>
+    </div>
+
+    <button type="button" id="go" class="main-btn">60세까지 벌 돈 보기</button>
+  </section>
+
+  <section id="result" class="result" tabindex="-1" aria-labelledby="r-head r-total" hidden>
+    <div class="total-card">
+      <p class="total-head" id="r-head"></p>
+      <p class="big" id="r-total"></p>
+      <p class="label facts"><span>은퇴 직전 연봉 <strong id="r-last"></strong></span> · <span>남은 근무 기간 <strong id="r-years"></strong></span></p>
+    </div>
+
+    <div class="talk" id="r-talk" hidden>
+      <img class="face" id="face-profile" src="img/rodeng-profile.png" alt="로뎅형" width="72" height="72" hidden>
+      <img class="face" id="face-proud" src="img/rodeng-proud.png" alt="로뎅형 (뿌듯)" width="72" height="71" hidden>
+      <img class="face" id="face-surprise" src="img/rodeng-surprise.png" alt="로뎅형 (놀람)" width="72" height="71" hidden>
+      <p class="bubble" id="r-line"></p>
+    </div>
+
+    <dl class="money" id="r-saves"></dl>
+    <p class="label">이자 없이 모은 원금만 계산했어요</p>
+
+    <p class="ref">60세까지 누적 근로소득 · 중소기업 약 11억 · 9급 공무원 약 17억 · 대기업 약 24억 (2024년 기준 추정, 27세 입사~59세, 세전, 퇴직금·연금 제외 · 출처: 국가데이터처, 인사혁신처)</p>
+
+    <div class="btns">
+      <button type="button" id="again" class="sub-btn line">다시 계산하기</button>
+    </div>
+  </section>
+
+  <div class="btns">
+    <a class="sub-btn line" href="../1eok/">내 첫 1억은 몇 살에? 계산하러 가기</a>
+    <a class="sub-btn line" href="../rank/">내 재산은 몇 층? 계산하러 가기</a>
+    <a class="sub-btn insta" href="https://www.instagram.com/rodeng_bro/" target="_blank" rel="noopener noreferrer">인스타 @rodeng_bro</a>
+  </div>
+
+  <p class="note">세전 근로소득 · 연봉 상승률은 가정 · 실제 소득과 다를 수 있어요 · 입력한 금액은 저장하지 않아요</p>
+
+  <footer class="foot">
+    <img src="img/symbol_navy.png" alt="" width="40" height="26">
+    <span>BEOM BRAIN</span>
+  </footer>
+
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
